@@ -1,0 +1,61 @@
+/* Diploma A4 horizontal: 1123 x 794 px (297 x 210 mm a 96 ppp) */
+.pag-diplomas { background: #e9e5e1; }
+.herramientas {
+  display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; align-items: center;
+  padding: 14px; max-width: 900px; margin: 0 auto;
+}
+.herramientas .btn-primario, .herramientas .btn-secundario { width: auto; margin: 0; padding: 11px 16px; font-size: 14px; }
+.herramientas p { width: 100%; text-align: center; margin: 0; color: var(--gris); font-size: 13px; }
+.lista-diplomas { padding: 0 12px 40px; display: flex; flex-direction: column; align-items: center; gap: 18px; }
+.diploma-item { width: 100%; max-width: 1123px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.diploma-marco { width: 100%; position: relative; overflow: hidden; }
+.diploma-marco .diploma { transform-origin: top left; position: absolute; top: 0; left: 0; }
+.diploma-item .btn-mini { font-size: 13px; padding: 8px 12px; }
+
+.diploma {
+  width: 1123px; height: 794px; background: #fffdf8; color: #1f1f1f; position: relative;
+  font-family: 'Montserrat', sans-serif; overflow: hidden;
+}
+.diploma .borde-ext { position: absolute; inset: 22px; border: 3px solid #DA291C; }
+.diploma .borde-int { position: absolute; inset: 34px; border: 1px solid #C9A227; }
+.diploma .esquina { position: absolute; width: 90px; height: 90px; border-color: #C9A227; border-style: solid; }
+.diploma .e1 { top: 46px; left: 46px; border-width: 4px 0 0 4px; }
+.diploma .e2 { top: 46px; right: 46px; border-width: 4px 4px 0 0; }
+.diploma .e3 { bottom: 46px; left: 46px; border-width: 0 0 4px 4px; }
+.diploma .e4 { bottom: 46px; right: 46px; border-width: 0 4px 4px 0; }
+.diploma .franja { position: absolute; top: 0; left: 0; right: 0; height: 12px; background: #DA291C; }
+.diploma .franja.abajo { top: auto; bottom: 0; }
+.diploma .contenido {
+  position: absolute; inset: 70px 110px; display: flex; flex-direction: column; align-items: center; text-align: center;
+}
+.diploma .cabecera { width: 100%; display: flex; justify-content: space-between; align-items: center; }
+.diploma .logo img { height: 46px; }
+.diploma .logo-texto { font-size: 40px; }
+.diploma .evento { font-size: 14px; font-weight: 700; color: #A3190F; letter-spacing: 1px; text-transform: uppercase; text-align: right; line-height: 1.4; }
+.diploma .evento small { display: block; color: #8a6d12; font-weight: 600; letter-spacing: 2px; }
+.diploma .tipo { font-family: 'Playfair Display', serif; font-size: 50px; font-weight: 700; color: #1f1f1f; margin: 0; letter-spacing: 1px; }
+.diploma .sello { font-size: 13px; letter-spacing: 6px; color: #8a6d12; font-weight: 700; text-transform: uppercase; margin-top: 4px; }
+.diploma .otorga { font-size: 18px; color: #555; margin: 26px 0 0; }
+.diploma .nombre { font-family: 'Great Vibes', cursive; font-size: 72px; color: #A3190F; line-height: 1.15; margin: 4px 0 0; min-height: 84px; }
+.diploma .linea-nombre { width: 560px; border-bottom: 2px solid #1f1f1f; height: 84px; }
+.diploma .como { font-size: 18px; color: #555; margin: 10px 0 0; }
+.diploma .categoria { font-size: 36px; font-weight: 800; color: #1f1f1f; margin: 6px 0 0; }
+.diploma .desc { font-size: 15px; color: #666; font-style: italic; margin: 4px 0 0; }
+.diploma .cuerpo { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; }
+.diploma .pie-diploma { width: 100%; display: flex; justify-content: space-between; align-items: flex-end; }
+.diploma .fecha { font-size: 14px; color: #555; text-align: left; line-height: 1.5; }
+.diploma .firma { width: 300px; border-top: 1.5px solid #1f1f1f; padding-top: 6px; font-size: 15px; font-weight: 700; }
+.diploma .firma small { display: block; font-weight: 500; color: #666; font-size: 13px; }
+.diploma .medalla { font-size: 54px; line-height: 1; }
+
+@page { size: A4 landscape; margin: 0; }
+@media print {
+  body { background: #fff; display: block; min-height: 0; }
+  .no-imprimir, .diploma-item .btn-mini { display: none !important; }
+  .lista-diplomas { padding: 0; gap: 0; display: block; }
+  .diploma-item { max-width: none; display: block; page-break-after: always; break-after: page; }
+  .diploma-item:last-child { page-break-after: auto; break-after: auto; }
+  .diploma-marco { height: auto !important; overflow: visible; }
+  .diploma-marco .diploma { position: static; transform: none !important; width: 297mm; height: 209mm; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
