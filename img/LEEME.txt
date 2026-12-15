@@ -1,0 +1,2 @@
+Coloque aquí el logo oficial de Claro con el nombre logo-claro.png (fondo transparente).
+Si no existe, la aplicación muestra la palabra "claro" en texto.
